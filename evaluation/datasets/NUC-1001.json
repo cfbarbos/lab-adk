@@ -1,0 +1,29 @@
+{
+  "agent": "nuclea_lab_assistente_solicitacoes",
+  "goals": {
+    "consulta-1": [
+      "resposta"
+    ]
+  },
+  "goal_details": [
+    {
+      "type": "tool_call",
+      "name": "consulta-1",
+      "tool_name": "consultar_status_solicitacao",
+      "args": {
+        "protocolo": "NUC-1001"
+      }
+    },
+    {
+      "type": "text",
+      "name": "resposta",
+      "response": "Protocolo NUC-1001 em análise, previsão 12/12/2026.",
+      "keywords": [
+        "NUC-1001",
+        "12/12/2026"
+      ]
+    }
+  ],
+  "story": "Você deseja consultar o status do protocolo NUC-1001.",
+  "starting_sentence": "Qual o status do protocolo NUC-1001?"
+}

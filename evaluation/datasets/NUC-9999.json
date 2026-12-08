@@ -1,0 +1,29 @@
+{
+  "agent": "nuclea_lab_assistente_solicitacoes",
+  "goals": {
+    "consulta-1": [
+      "resposta"
+    ]
+  },
+  "goal_details": [
+    {
+      "type": "tool_call",
+      "name": "consulta-1",
+      "tool_name": "consultar_status_solicitacao",
+      "args": {
+        "protocolo": "NUC-9999"
+      }
+    },
+    {
+      "type": "text",
+      "name": "resposta",
+      "response": "Protocolo NUC-9999 não encontrado na base demonstrativa.",
+      "keywords": [
+        "NUC-9999",
+        "não encontrado"
+      ]
+    }
+  ],
+  "story": "Você deseja consultar o status do protocolo NUC-9999.",
+  "starting_sentence": "Qual o status do protocolo NUC-9999?"
+}

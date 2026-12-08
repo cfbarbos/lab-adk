@@ -1,0 +1,8 @@
+test_paths:
+  - evaluation/datasets/
+auth_config:
+  url: URL_DA_INSTANCIA
+  tenant_name: NOME_DO_ENV
+output_dir: evaluation/results/
+wxo_lite_version: VERSAO_ADK
+n_runs: 1

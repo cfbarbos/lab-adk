@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Lab ADK | Núclea</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;font:16px/1.65 system-ui,-apple-system,sans-serif;color:#202831;background:#f5f7fa}a{color:#0754b8}aside{position:fixed;inset:0 auto 0 0;width:285px;background:#10233e;color:white;padding:24px 19px;overflow:auto}aside a{display:block;color:#dbe7f9;text-decoration:none;font-size:13px;padding:7px 10px;border-radius:5px}aside a:hover,aside a.active{background:#254b77;color:white}.brand{font-size:20px;font-weight:750;line-height:1.3}.muted{color:#a8bed8;font-size:12px}.progress{height:6px;background:#40536d;border-radius:6px;overflow:hidden;margin:12px 0 4px}.progress span{display:block;height:100%;background:#69b6ff;width:0}main{margin-left:285px;max-width:1280px;padding:36px 52px 70px}.hero{background:#12365e;color:white;border-radius:12px;padding:35px;margin-bottom:24px}.hero h1{font-size:36px;line-height:1.15;margin:10px 0}.hero p{max-width:760px;color:#d6e6f8}.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.7px;color:#47719e}.hero .eyebrow{color:#9ac8ff}.btn{display:inline-block;background:#fff;color:#12365e;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:5px;margin:5px 8px 0 0}section{background:white;border:1px solid #dce3eb;border-radius:10px;padding:30px;margin-bottom:22px;scroll-margin-top:15px}h2{font-size:25px;line-height:1.3;margin:7px 0 18px}h3{font-size:19px;margin-top:25px}pre{position:relative;overflow:auto;padding:38px 16px 16px;background:#101d30;color:#e5effc;border-radius:7px;font:13px/1.6 ui-monospace,monospace;white-space:pre}code{font-family:ui-monospace,monospace;font-size:.89em}p code,li code,td code{background:#eaf0f8;padding:2px 4px;border-radius:3px}pre code{font-size:inherit}.copy{position:absolute;right:8px;top:7px;border:1px solid #6c819c;color:white;background:#243b59;border-radius:4px;padding:4px 10px;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}th,td{padding:10px;border-bottom:1px solid #dce3eb;text-align:left;vertical-align:top}th{background:#edf3fa} .checkpoint{background:#eaf4ff;border-left:4px solid #1768c6;padding:12px;border-radius:4px}.checkpoint input{width:18px;height:18px;margin-right:10px;vertical-align:middle;accent-color:#1768c6}details{border:1px solid #dce3eb;padding:12px;margin:12px 0;border-radius:5px}summary{cursor:pointer;font-weight:650}.note{background:#fff4db;color:#64480d;padding:15px;border-radius:6px}footer{font-size:12px;color:#667387}#menu{display:none}@media(max-width:850px){aside{position:static;width:100%;padding:16px}aside nav{display:none}aside.open nav{display:block}#menu{display:inline-block;background:#254b77;color:white;border:0;padding:8px;margin-top:10px}main{margin:0;padding:16px}section{padding:20px}.hero{padding:24px}.hero h1{font-size:28px}}@media print{aside,.copy,.btn{display:none}main{margin:0;padding:0}section{break-inside:avoid;border:0}pre{white-space:pre-wrap;color:black;background:#eee}.hero{color:black;background:white}}
+:root{--blue:#0f62fe;--ink:#161616}body{background:#f4f4f4;color:var(--ink);font:16px/1.75 system-ui,-apple-system,sans-serif}aside{background:#161616;width:272px;border-right:1px solid #393939}aside a{font-size:13px;border-radius:0;border-left:3px solid transparent;padding:8px 10px;color:#e0e0e0}aside a.active,aside a:hover{background:#353535;border-left-color:#78a9ff}main{margin-left:272px;max-width:1150px;padding:32px 48px 70px}.hero{background:#0f62fe;border-radius:0;padding:36px}.hero .eyebrow,.hero p{color:#e8f1ff}.hero h1{font-size:38px;max-width:750px}.btn{border-radius:0;color:#0043ce}section{border-radius:0;border:0;border-top:4px solid #0f62fe;padding:32px 36px;margin-bottom:28px}h2{font-size:28px;letter-spacing:-.5px}h3{font-size:20px}.eyebrow{color:#0043ce}.step-title{font-size:17px;font-weight:700;color:#0043ce;border-bottom:1px solid #d0e2ff;padding:10px 0;margin:26px 0 12px}.command-hint{font-size:14px;color:#525252;margin:13px 0 5px}pre{background:#161616;color:#f4f4f4;border-radius:0;padding:40px 18px 15px;margin:6px 0 18px;font-size:14px}.copy{background:#393939;border:1px solid #6f6f6;border-radius:0;padding:5px 12px;font-weight:600}.copy:hover{background:#0f62fe}.callout,.note,.checkpoint{border-radius:0;padding:16px 18px;margin:18px 0}.note,.warning{background:#fff1c7;border-left:5px solid #f1c21b;color:#513b00}.result{background:#defbe6;border-left:5px solid #198038;color:#124820}.checkpoint{background:#e8f1ff;border-left:5px solid #0f62fe;color:#0043ce}.learning{background:#f4f4f4;padding:8px 20px}.journey{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0}.journey span{background:#e8f1ff;padding:10px 14px;color:#0043ce;font-weight:650}.next{display:table;margin:25px 0 0 auto;background:#0f62fe;color:white;padding:10px 18px;text-decoration:none;font-weight:600}.prompt{white-space:pre-wrap;min-width:230px;margin:0;font-size:13px}th{background:#e0e0e0}.muted{color:#c6c6c6}@media(max-width:850px){main{margin:0;padding:16px}aside{width:100%}section{padding:20px}.hero h1{font-size:28px}}
+</style></head><body><aside><div class="brand">IBM watsonx<br/>Orchestrate ADK</div><div class="muted">NÚCLEA · HANDS-ON · V4.0</div><div class="progress"><span id="progress"></span></div><div class="muted" id="count"></div><button id="menu">Menu de capítulos</button><nav><a href="#cap-0">Objetivo</a><a href="#cap-1">0. Pré-requisitos (antes da aula, fora dos 45 min)</a><a href="#cap-2">1. Environment — 00–05 min</a><a href="#cap-3">2. Explorar CLI — 05–08 min</a><a href="#cap-4">3. Tool Python — 08–14 min</a><a href="#cap-5">4. Agente YAML — 14–20 min</a><a href="#cap-6">5. Testar e publicar — 20–27 min</a><a href="#cap-7">6. Evaluations — 27–35 min</a><a href="#cap-8">7. Atualizar e exportar — 35–42 min</a><a href="#cap-9">8. Encerramento — 42–45 min</a><a href="#cap-10">9. Troubleshooting</a><a href="#cap-11">10. Referências e comandos complementares (fora dos 45 min)</a><a href="#apendice">Apêndice · Referência CLI</a><a href="#artefatos">Arquivos e exemplos</a></nav></aside><main><header class="hero"><div class="eyebrow">WORKSHOP TÉCNICO / NÚCLEA</div><h1>Do terminal ao agente publicado em Live</h1><p>Laboratório ADK Fundamentals · 45 minutos · Python, YAML, CLI e Agent Builder. Desenvolva um assistente que consulta protocolos fictícios, valide a ferramenta e o agente na interface, avalie e exporte os artefatos.</p><a class="btn" download="" href="arquivos-lab.zip">Baixar arquivos do aluno</a><a class="btn" href="#cap-0">Começar laboratório</a></header><p class="note"><strong>Antes de começar:</strong> utilize exclusivamente o tenant não produtivo autorizado. O roteiro precisa ser homologado pelo instrutor na versão ADK e no tenant da turma, especialmente Quick Evaluation. Dados e resultados esperados são fictícios; não há screenshots reais do tenant.</p><section id="cap-0"><div class="eyebrow">CAPÍTULO 00</div><h2>Objetivo</h2><p>Gerenciar ambientes, importar ferramentas Python e agentes YAML, testar, avaliar, publicar, atualizar e exportar artefatos SaaS. O cenário consulta protocolos fictícios; não acessa sistemas reais.</p>
+<div class="learning"><h3>O que você vai aprender</h3><ul><li>Conectar e identificar o tenant ativo.</li><li>Importar uma ferramenta Python e um agente YAML.</li><li>Validar os artefatos na interface do WxO e testar em Draft e Live.</li><li>Executar uma avaliação e exportar os artefatos.</li></ul></div><div class="journey"><span>ADK CLI</span><b>→</b><span>Tool Python</span><b>→</b><span>Agente YAML</span><b>→</b><span>WxO SaaS</span></div><a class="next" href="#cap-1">Próximo capítulo →</a></section><section id="cap-1"><div class="eyebrow">CAPÍTULO 01</div><h2>0. Pré-requisitos</h2><div class="step-title">PASSO 01  —  Confira os requisitos de acesso</div><ul>
+<li>Computador com Python compatível com a versão do ADK escolhida pelo instrutor, terminal, editor e navegador. Verifique os requisitos da release em https://github.com/IBM/ibm-watsonx-orchestrate-adk/releases.</li>
+<li>Acesso ao tenant Standard não produtivo autorizado da Núclea; permissões para listar, importar, atualizar, publicar, exportar e testar os próprios artefatos.</li>
+<li>URL da instância de API e API key pessoal: no WxO, consulte Settings &gt; API details (a interface pode variar). Não use a URL do portal como URL da API. Não compartilhe chaves.</li>
+<li>Modelo LLM habilitado no tenant e informado pelo instrutor.</li>
+<li>Para avaliação, instalar o extra AgentOps e validar antecipadamente autenticação, dependências e configuração de modelos avaliadores eventualmente exigida pela versão. O instrutor deve executar uma avaliação completa antes da aula e guardar resultados de exemplo sem segredos.</li>
+</ul>
+<div class="step-title">PASSO 02  —  Instale o ADK e valide a instalação</div><h3>Instalação (somente se ainda não estiver pronta)</h3>
+<pre><code class="language-bash">python --version</code></pre><pre><code class="language-bash">python -m venv .venv</code></pre><p class="command-hint">macOS/Linux:</p><pre><code class="language-bash">source .venv/bin/activate</code></pre><p class="command-hint">Windows PowerShell (alternativa): .venv\Scripts\Activate.ps1</p><pre><code class="language-bash">python -m pip install "ibm-watsonx-orchestrate[agentops]"</code></pre><pre><code class="language-bash">orchestrate --version</code></pre><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate --help</code></pre><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate evaluations quick-eval --help</code></pre>
+<p class="callout warning">Em turma, use a mesma versão homologada pelo instrutor; não atualize indiscriminadamente no dia. Docker/Developer Edition não são necessários para o caminho SaaS.</p>
+<div class="step-title">PASSO 03  —  Prepare os arquivos do exercício</div><h3>Preparar os arquivos</h3>
+<p>Baixe o pacote de arquivos do aluno pelo botão no topo do site. Descompacte o ZIP e abra um terminal na pasta que contém este README. Em tenant compartilhado, escolha um sufixo único (ex.: a07) e substitua <strong>todas</strong> as ocorrências de <code>nuclea_lab_assistente_solicitacoes</code> e <code>consultar_status_solicitacao</code> nos arquivos YAML, Python, JSON de avaliação, testes e comandos abaixo. Use apenas letras, números e underscore. Não importe nomes de colegas. Se cada aluno tiver tenant isolado, os nomes originais podem ser mantidos.</p>
+<a class="next" href="#cap-2">Próximo capítulo →</a></section><section id="cap-2"><div class="eyebrow">CAPÍTULO 02</div><h2>1. Environment — 00–05 min</h2><div class="step-title">PASSO 01  —  Entenda os perfis de conexão</div><p>O ambiente é um perfil local de conexão do ADK: alias, URL da instância e mecanismo de autenticação. Não cria um tenant. A CLI envia operações ao ambiente ativo; Draft e Live são estados de publicação do agente dentro de um tenant, não ambientes ADK.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mcsp</td>
+<td>SaaS AWS/MCSP; use o tipo indicado pelo administrador</td>
+</tr>
+<tr>
+<td>mcsp_v1 / mcsp_v2</td>
+<td>Versões explícitas do mecanismo MCSP, quando necessárias</td>
+</tr>
+<tr>
+<td>ibm_iam</td>
+<td>SaaS IBM Cloud com IBM IAM</td>
+</tr>
+<tr>
+<td>cpd</td>
+<td>Cloud Pak for Data</td>
+</tr>
+</tbody>
+</table>
+<div class="step-title">PASSO 02  —  Confira e ative seu ambiente</div><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate env --help</code></pre><p class="command-hint">Lista os perfis configurados localmente e identifica o ambiente ativo.</p><pre><code class="language-bash">orchestrate env list</code></pre><p class="command-hint">Somente se o perfil ainda não existir; substitua a URL:</p><pre><code class="language-bash">orchestrate env add -n nuclea-lab -u URL_DA_INSTANCIA --type mcsp</code></pre><pre><code class="language-bash">orchestrate env activate nuclea-lab</code></pre><p class="command-hint">Lista os perfis configurados localmente e identifica o ambiente ativo.</p><pre><code class="language-bash">orchestrate env list</code></pre><p class="command-hint">Consulta os agentes visíveis no tenant ativo.</p><pre><code class="language-bash">orchestrate agents list</code></pre>
+<p>Informe a chave quando solicitada; se já conectado, use o alias existente. Confirme que a URL corresponde ao tenant não produtivo antes de escrever. <code>env remove --name nuclea-lab</code> remove o perfil local, não o tenant; apenas referência, não execute agora. <code>env activate</code> alterna o destino e pode renovar autenticação. Não confunda a API key do WxO com uma chave de provedor LLM. Não force MCSP v1/v2 nem desabilite TLS para contornar erros.</p>
+<div class="step-title">PASSO 03  —  Valide o tenant no navegador</div><h3 class="checkpoint"><input data-check="Checkpoint 01" type="checkbox"/>Checkpoint 01 — Mesmo tenant</h3>
+<ol>
+<li>Abra o WxO não produtivo no navegador e faça login.</li>
+<li>Acesse <strong>Build agents and tools</strong> e identifique um agente existente.</li>
+<li>Compare com <code>orchestrate agents list</code> e confirme o endpoint da instância. A lista pode variar conforme permissões.</li>
+</ol>
+<p class="callout result"><strong>Resultado esperado:</strong> CLI e interface apontam para o mesmo tenant autorizado.</p>
+<a class="next" href="#cap-3">Próximo capítulo →</a></section><section id="cap-3"><div class="eyebrow">CAPÍTULO 03</div><h2>2. Explorar CLI — 05–08 min</h2><div class="step-title">PASSO 01  —  Explore os grupos de comandos</div><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate agents --help</code></pre><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate tools --help</code></pre><p class="command-hint">Consulta os agentes visíveis no tenant ativo.</p><pre><code class="language-bash">orchestrate agents list -v</code></pre><p class="command-hint">Consulta as ferramentas disponíveis no tenant ativo.</p><pre><code class="language-bash">orchestrate tools list -v</code></pre><p class="command-hint">Identifica os modelos disponíveis.</p><pre><code class="language-bash">orchestrate models list</code></pre><p class="command-hint">Consulta as conexões configuradas.</p><pre><code class="language-bash">orchestrate connections list</code></pre><p class="command-hint">Consulta toolkits, incluindo integrações MCP quando disponíveis.</p><pre><code class="language-bash">orchestrate toolkits list</code></pre><p class="command-hint">Consulta as bases de conhecimento.</p><pre><code class="language-bash">orchestrate knowledge-bases list</code></pre>
+<p>Identifique os grupos e a diferença entre agente, ferramenta, modelo, conexão, toolkit e base de conhecimento. Se um grupo não for suportado, anote e prossiga.</p>
+<a class="next" href="#cap-4">Próximo capítulo →</a></section><section id="cap-4"><div class="eyebrow">CAPÍTULO 04</div><h2>3. Tool Python — 08–14 min</h2><div class="step-title">PASSO 01  —  Abra e entenda a ferramenta Python</div><p>Abra <code>tools/consultar_status.py</code>: decorator @tool, assinatura tipada, docstring, base fictícia, retorno estruturado e tratamento de protocolo inexistente. A função implementa a lógica determinística; o LLM não decide o status.</p>
+<div class="step-title">PASSO 02  —  Importe a tool pelo terminal</div><p class="command-hint">Envia a definição da ferramenta Python ao tenant ativo.</p><pre><code class="language-bash">orchestrate tools import -k python -f tools/consultar_status.py</code></pre><p class="command-hint">Consulta as ferramentas disponíveis no tenant ativo.</p><pre><code class="language-bash">orchestrate tools list -v</code></pre>
+<p>Confirme o nome da função na listagem.</p>
+<div class="step-title">PASSO 03  —  Localize a tool no WxO</div><h3 class="checkpoint"><input data-check="Checkpoint 02" type="checkbox"/>Checkpoint 02 — Tool no WxO</h3>
+<p>Na interface, acesse <strong>Build agents and tools</strong>. Se houver um catálogo de tools locais, pesquise pelo nome importado. Caso contrário, abra um agente temporário próprio, entre em <strong>Toolset &gt; Add tool &gt; Add from local instance</strong> e pesquise <code>consultar_status_solicitacao</code> (com seu sufixo). Não altere agentes de terceiros; não é necessário associar a ferramenta nesse momento. Se precisar criar um agente temporário, remova-o ao final. Os rótulos podem variar por versão.</p>
+<p class="callout result"><strong>Resultado esperado:</strong> a tool aparece no catálogo da instância. Se não aparecer, atualize a página, confira o tenant e o nome.</p>
+<a class="next" href="#cap-5">Próximo capítulo →</a></section><section id="cap-5"><div class="eyebrow">CAPÍTULO 05</div><h2>4. Agente YAML — 14–20 min</h2><div class="step-title">PASSO 01  —  Configure a definição YAML</div><p>Abra <code>agents/assistente_solicitacoes.yaml</code>. Substitua MODELO_HABILITADO_NO_TENANT pelo ID exato do modelo. Examine spec_version, kind, name, instructions, llm, style, tools e collaborators.</p>
+<div class="step-title">PASSO 02  —  Importe o agente</div><p class="command-hint">Importa ou atualiza a definição YAML do agente.</p><pre><code class="language-bash">orchestrate agents import -f agents/assistente_solicitacoes.yaml</code></pre><p class="command-hint">Consulta os agentes visíveis no tenant ativo.</p><pre><code class="language-bash">orchestrate agents list -v</code></pre>
+<div class="step-title">PASSO 03  —  Confira o agente no Agent Builder</div><h3 class="checkpoint"><input data-check="Checkpoint 03" type="checkbox"/>Checkpoint 03 — Agente no WxO</h3>
+<p>Volte a <strong>Build agents and tools</strong>, atualize a página, procure seu agente e abra-o. Compare <code>name</code> e <code>description</code> com o perfil, <code>instructions</code> com Behavior/Instructions, <code>llm</code> com o modelo e <code>tools</code> com Toolset. Algumas propriedades podem não estar expostas na interface.</p>
+<p class="callout result"><strong>Resultado esperado:</strong> agente em Draft com a tool associada automaticamente, sem configuração manual. <code>agents create --help</code> mostra a alternativa de criação pela CLI; não crie outro agente durante a aula.</p>
+<a class="next" href="#cap-6">Próximo capítulo →</a></section><section id="cap-6"><div class="eyebrow">CAPÍTULO 06</div><h2>5. Testar e publicar — 20–27 min</h2><div class="step-title">PASSO 01  —  Teste o agente em Draft</div><h3 class="checkpoint"><input data-check="Checkpoint 04" type="checkbox"/>Checkpoint 04 — Preview Chat</h3>
+<p>No Agent Builder, abra o Preview Chat e teste em Draft:</p>
+<table>
+<thead>
+<tr>
+<th>Pergunta</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><pre class="prompt"><code>Qual o status de NUC-1001?</code></pre></td>
+<td>Em análise, 12/12/2026</td>
+</tr>
+<tr>
+<td><pre class="prompt"><code>Consulte NUC-1002</code></pre></td>
+<td>Concluída</td>
+</tr>
+<tr>
+<td><pre class="prompt"><code>Consulte NUC-9999</code></pre></td>
+<td>Não encontrado</td>
+</tr>
+<tr>
+<td><pre class="prompt"><code>Quero acompanhar minha solicitação</code></pre></td>
+<td>Solicita protocolo</td>
+</tr>
+</tbody>
+</table>
+<p>Confira a chamada da tool no detalhe de execução, quando disponível. Publique somente o agente próprio, no tenant autorizado:</p>
+<div class="step-title">PASSO 02  —  Publique e teste pela CLI</div><p class="command-hint">Publica o agente próprio em Live no tenant não produtivo.</p><pre><code class="language-bash">orchestrate agents deploy -n nuclea_lab_assistente_solicitacoes</code></pre><p class="command-hint">Envia uma pergunta ao agente pela CLI, se suportado no ambiente.</p><pre><code class="language-bash">orchestrate chat ask -n nuclea_lab_assistente_solicitacoes "Qual o status de NUC-1001?"</code></pre>
+<div class="step-title">PASSO 03  —  Confira a versão Live</div><h3 class="checkpoint"><input data-check="Checkpoint 05" type="checkbox"/>Checkpoint 05 — Live</h3>
+<p>Retorne ao Agent Builder, atualize a página e confira o estado publicado. Na experiência de chat, localize seu agente, se autorizado, e repita a consulta. Draft e Live são estados dentro do mesmo tenant; publicar não significa promover para produção.</p>
+<p class="callout warning">Se chat ask não funcionar no SaaS, use o Web Chat/Agent Builder e registre a limitação. Não confunda uma resposta correta com evidência de chamada da tool.</p>
+<a class="next" href="#cap-7">Próximo capítulo →</a></section><section id="cap-7"><div class="eyebrow">CAPÍTULO 07</div><h2>6. Evaluations — 27–35 min</h2><div class="step-title">PASSO 01  —  Entenda a avaliação</div><p>Teste manual verifica exemplos; avaliação automatizada permite repetir cenários e comparar resultados. Quick-eval é uma avaliação leve; evaluate usa referências estruturadas para uma análise mais ampla. Uma resposta plausível não garante a execução correta da ferramenta.</p>
+<p>Abra <code>evaluation/datasets/NUC-1001.json</code> e <code>NUC-9999.json</code>. Os campos agent, story e starting_sentence definem alvo e interação; goals descreve a sequência esperada; goal_details descreve a chamada de tool, argumentos e resposta de referência. Quick-eval não garante comparação de todos os campos de referência.</p>
+<p>Edite <code>evaluation/config.yaml</code>: substitua URL_DA_INSTANCIA, NOME_DO_ENV (alias exato ativo) e VERSAO_ADK (versão instalada, como string). O arquivo não contém API keys. A configuração pode variar por release; confirme o fluxo de autenticação e os requisitos do avaliador no ensaio prévio.</p>
+<div class="step-title">PASSO 02  —  Configure e execute a avaliação</div><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate evaluations --help</code></pre><p class="command-hint">Exibe as opções e a sintaxe disponíveis na versão instalada.</p><pre><code class="language-bash">orchestrate evaluations quick-eval --help</code></pre><p class="command-hint">Executa ou consulta as opções da avaliação rápida, conforme os argumentos.</p><pre><code class="language-bash">orchestrate evaluations quick-eval -c evaluation/config.yaml -t tools/</code></pre>
+<p>Acompanhe os resultados em <code>evaluation/results/</code>. Veja chamadas bem-sucedidas, erros de parâmetros e possíveis respostas sem fundamento, conforme métricas disponíveis. Compare a execução com o resultado esperado dos dois protocolos. Se o framework exigir credenciais/configuração adicional, use o arquivo de ambiente privado homologado pelo instrutor com <code>--env-file</code> conforme documentação; nunca inclua segredos no ZIP.</p>
+<p><strong>Plano B:</strong> se a execução ultrapassar o tempo ou o tenant não suportar a configuração, o instrutor apresenta resultados reais obtidos no ensaio prévio, enquanto alunos analisam o dataset e os testes manuais. Não há resultado pré-executado incluído neste pacote. A avaliação completa <code>orchestrate evaluations evaluate -c evaluation/config.yaml</code> é exercício complementar, fora dos 45 min.</p>
+<a class="next" href="#cap-8">Próximo capítulo →</a></section><section id="cap-8"><div class="eyebrow">CAPÍTULO 08</div><h2>7. Atualizar e exportar — 35–42 min</h2><p>Altere NUC-1003 no Python para <code>Em revisao</code> e acrescente ao YAML a instrução: Ao final, escreva "Obrigado por utilizar o atendimento Núclea." Preserve as instruções existentes. Reimporte e teste em Draft. Republicação é necessária para levar alterações de Draft a Live conforme o comportamento do tenant; confira também a versão da tool.</p>
+<div class="step-title">PASSO 01  —  Altere e reimporte os artefatos</div><p class="command-hint">Envia a definição da ferramenta Python ao tenant ativo.</p><pre><code class="language-bash">orchestrate tools import -k python -f tools/consultar_status.py</code></pre><p class="command-hint">Importa ou atualiza a definição YAML do agente.</p><pre><code class="language-bash">orchestrate agents import -f agents/assistente_solicitacoes.yaml</code></pre><p class="command-hint">Exporta a definição do agente.</p><pre><code class="language-bash">orchestrate agents export -n nuclea_lab_assistente_solicitacoes -k native -o exports/assistente_exportado.yaml --agent-only</code></pre><p class="command-hint">Exporta a ferramenta.</p><pre><code class="language-bash">orchestrate tools export -n consultar_status_solicitacao -o exports/consultar_status.zip</code></pre>
+<h3 class="checkpoint"><input data-check="Checkpoint 06" type="checkbox"/>Checkpoint 06 — Atualização no WxO</h3>
+<p>Atualize o Agent Builder e confira as instruções. No Preview Chat, consulte NUC-1003; verifique o novo status e a frase de encerramento. Se necessário, abra uma nova conversa. Compare Draft e Live sem presumir que a atualização foi publicada.</p>
+<p>Compare a definição exportada com o YAML. A tool é exportada em ZIP; descompacte antes de reimportar o código. Agent-only não inclui todas as dependências. Para promoção entre tenants, valide modelo, conexões, credenciais, permissões e dependências. <code>agents copy --help</code> explica a alternativa de cópia entre ambientes; não execute contra produção.</p>
+<a class="next" href="#cap-9">Próximo capítulo →</a></section><section id="cap-9"><div class="eyebrow">CAPÍTULO 09</div><h2>8. Encerramento — 42–45 min</h2><p>Confirme os arquivos exportados. Após a avaliação terminar, e somente se autorizado, retire o seu agente de Live e remova os seus recursos, na ordem:</p>
+<div class="step-title">PASSO 01  —  Remova apenas os artefatos do laboratório</div><p class="command-hint">Retira de Live apenas o agente do exercício.</p><pre><code class="language-bash">orchestrate agents undeploy -n nuclea_lab_assistente_solicitacoes</code></pre><p class="command-hint">Exclui somente o agente criado por você.</p><pre><code class="language-bash">orchestrate agents remove -n nuclea_lab_assistente_solicitacoes -k native</code></pre><p class="command-hint">Exclui somente a ferramenta criada por você.</p><pre><code class="language-bash">orchestrate tools remove -n consultar_status_solicitacao</code></pre>
+<p>Se uma avaliação ainda estiver executando, adie a limpeza até terminar. Não remova recursos compartilhados. Confira com agents list e tools list. Atualize o navegador e confirme que apenas os recursos próprios removidos deixaram de aparecer. Remova também o agente temporário, se criado.</p>
+<a class="next" href="#cap-10">Próximo capítulo →</a></section><section id="cap-10"><div class="eyebrow">CAPÍTULO 10</div><h2>9. Troubleshooting</h2><ul>
+<li>401/403: conferir chave, tenant, perfil e autorização.</li>
+<li>Workspace not found: conferir tenancy, endpoint e versão; não assumir erro de YAML.</li>
+<li>Tool não encontrada: conferir importação e nomes únicos.</li>
+<li>Modelo indisponível: conferir models list e ID do YAML.</li>
+<li>Evaluation falha: conferir extra AgentOps, config, versão, acesso ao modelo avaliador e autenticação. Não tratar falha de infraestrutura como falha do agente.</li>
+</ul>
+<a class="next" href="#cap-11">Próximo capítulo →</a></section><section id="cap-11"><div class="eyebrow">CAPÍTULO 11</div><h2>10. Referências e comandos complementares</h2><p>Consulte <a href="APENDICE_CLI.md">APENDICE_CLI.md</a> para conhecer os demais grupos e comandos, com referência à documentação IBM. Não execute comandos destrutivos ou de configuração global durante a exploração.</p>
+<ul>
+<li><a href="https://developer.watson-orchestrate.ibm.com/">Documentação ADK</a></li>
+<li><a href="https://developer.ibm.com/learningpaths/get-started-watsonx-orchestrate/develop-agents-adk/">Instalação e primeiro agente SaaS</a></li>
+<li><a href="https://developer.ibm.com/learningpaths/watsonx-orchestrate-agentops/agent-evaluation-workflows/">Evaluation workflows — IBM Developer</a></li>
+<li><a href="https://github.com/IBM/ibm-watsonx-orchestrate-adk/tree/main/examples/evaluations">Exemplos oficiais de avaliação</a></li>
+<li><a href="https://github.com/IBM/ibm-watsonx-orchestrate-adk/blob/main/skills/wxo-builder/references/cli-reference.md">Referência CLI IBM</a></li>
+</ul>
+<p><strong>Validação:</strong> roteiro e arquivos preparados a partir de referências públicas; não executados no tenant Núclea. A duração da avaliação é variável. O instrutor deve homologar versão, permissões e configuração antes da aula.</p>
+<a class="next" href="#apendice">Próximo capítulo →</a></section><section id="apendice"><div class="eyebrow">CONSULTA</div><h1>Apêndice — Mapa de comandos ADK</h1>
+<p>Referência de descoberta, não roteiro de execução. Prefixe cada comando com <code>orchestrate</code>. Use <code>orchestrate &lt;grupo&gt; --help</code> e <code>orchestrate &lt;grupo&gt; &lt;comando&gt; --help</code> para confirmar sintaxe. A referência IBM consultada declara validação em 2.15.x; versões posteriores podem acrescentar comandos. Operações administrativas exigem autorização.</p>
+<table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Comandos adicionais / não executados no roteiro principal</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>env</td>
+<td>remove; add/activate (explicados)</td>
+<td>Perfis de conexão</td>
+</tr>
+<tr>
+<td>agents</td>
+<td>create, copy, discover, connect, ai-builder create/prompt-tune/autotune</td>
+<td>Criar, promover, integrar A2A e otimizar agentes</td>
+</tr>
+<tr>
+<td>tools</td>
+<td>auto-discover, translation-export, translation-import; import com openapi, flow, langflow, requirements, app-id, safe</td>
+<td>Integrações e workflows</td>
+</tr>
+<tr>
+<td>toolkits</td>
+<td>add, import, export, remove</td>
+<td>MCP e conjuntos de ferramentas</td>
+</tr>
+<tr>
+<td>connections</td>
+<td>add, configure, set-credentials, set-identity-provider, import, export, remove</td>
+<td>Autenticação de integrações</td>
+</tr>
+<tr>
+<td>models</td>
+<td>add, import, export, validate, remove; config list/default/denylist/reset/import/export/are-premier-models-enabled/enable-premier-models/disable-premier-models; policy add/remove/import/export</td>
+<td>Modelos e políticas</td>
+</tr>
+<tr>
+<td>knowledge-bases</td>
+<td>import, export, status, remove</td>
+<td>RAG</td>
+</tr>
+<tr>
+<td>evaluations</td>
+<td>evaluate, generate, analyze, record, validate-native, validate-external, red-teaming list/plan/run</td>
+<td>Avaliação completa, geração, análise e segurança</td>
+</tr>
+<tr>
+<td>observability</td>
+<td>traces search, traces export</td>
+<td>Traces</td>
+</tr>
+<tr>
+<td>channels</td>
+<td>list, list-channels, create, get, delete, import, export, webchat embed</td>
+<td>Canais e chat incorporado</td>
+</tr>
+<tr>
+<td>skills</td>
+<td>list, import, update, get, export, remove, upload-script, upload-reference</td>
+<td>Agent Skills</td>
+</tr>
+<tr>
+<td>controls</td>
+<td>list, list-types, get-type, create, update, remove, count, get-details, import, export</td>
+<td>Controles de governança</td>
+</tr>
+<tr>
+<td>chat</td>
+<td>start, stop</td>
+<td>Developer Edition</td>
+</tr>
+<tr>
+<td>server</td>
+<td>start, stop, reset, logs, purge, images prune, edit, eject, ssh, attach-docker, release-docker</td>
+<td>Runtime local</td>
+</tr>
+<tr>
+<td>settings</td>
+<td>set-encoding, unset-encoding, observability langfuse get/configure/remove, docker host</td>
+<td>Configurações locais e observabilidade</td>
+</tr>
+<tr>
+<td>voice-configs</td>
+<td>list, import, export, get, remove</td>
+<td>Voz</td>
+</tr>
+<tr>
+<td>phone</td>
+<td>list, create, list-configs, get, delete, import, export, attach, detach, list-attachments, add-number, list-numbers, update-number, delete-number</td>
+<td>Telefonia</td>
+</tr>
+<tr>
+<td>partners</td>
+<td>offering create, offering package</td>
+<td>Empacotamento de ofertas</td>
+</tr>
+</tbody>
+</table>
+<h2>Links por domínio</h2>
+<ul>
+<li><a href="https://github.com/IBM/ibm-watsonx-orchestrate-adk/blob/main/skills/wxo-builder/references/cli-reference.md">CLI completa — seções env, agents, tools, toolkits, knowledge-bases, connections, models, server, chat, channels, evaluations, observability, skills e controls</a></li>
+<li><a href="https://github.com/IBM/ibm-watsonx-orchestrate-adk/tree/main/examples">Exemplos IBM — agentes, tools, integrações e avaliações</a></li>
+<li><a href="https://developer.ibm.com/learningpaths/watsonx-orchestrate-agentops/agent-evaluation-workflows/">IBM Developer — AgentOps</a></li>
+<li><a href="https://github.com/IBM/ibm-watsonx-orchestrate-adk/releases">Release notes</a></li>
+<li><a href="https://developer.watson-orchestrate.ibm.com/">Documentação geral</a></li>
+</ul>
+<a class="next" href="#artefatos">Próximo capítulo →</a></section><section id="artefatos"><div class="eyebrow">RECURSOS</div><h2>Arquivos do laboratório</h2><p>Baixe o pacote completo ou inspecione cada artefato antes de editar localmente.</p><details><summary>tools/consultar_status.py</summary><p><a download="" href="tools/consultar_status.py">Baixar arquivo</a></p><pre><code>from ibm_watsonx_orchestrate.agent_builder.tools import tool
+
+
+@tool()
+def consultar_status_solicitacao(protocolo: str) -&gt; dict:
+    """Consulta o status de uma solicitacao ficticia usando seu protocolo NUC-XXXX.
+
+    Args:
+        protocolo: Numero do protocolo, por exemplo NUC-1001.
+
+    Returns:
+        Dicionario com protocolo, status, descricao e previsao ou mensagem de erro.
+    """
+    solicitacoes = {
+        "NUC-1001": {
+            "status": "Em analise",
+            "descricao": "Validacao de documentos recebidos",
+            "previsao": "12/12/2026",
+        },
+        "NUC-1002": {
+            "status": "Concluida",
+            "descricao": "Solicitacao processada com sucesso",
+            "previsao": "Finalizada em 07/12/2026",
+        },
+        "NUC-1003": {
+            "status": "Pendente de informacoes",
+            "descricao": "Aguardando complemento de dados do solicitante",
+            "previsao": "Nao definida",
+        },
+    }
+    chave = protocolo.strip().upper()
+    dados = solicitacoes.get(chave)
+    if dados is None:
+        return {
+            "protocolo": chave,
+            "encontrado": False,
+            "mensagem": "Protocolo nao encontrado na base demonstrativa",
+        }
+    return {"protocolo": chave, "encontrado": True, **dados}
+</code></pre></details><details><summary>agents/assistente_solicitacoes.yaml</summary><p><a download="" href="agents/assistente_solicitacoes.yaml">Baixar arquivo</a></p><pre><code>spec_version: v1
+kind: native
+name: nuclea_lab_assistente_solicitacoes
+description: Agente didatico para consultar protocolos ficticios no workshop ADK da Nuclea.
+instructions: &gt;
+  Voce e o Assistente de Solicitacoes do laboratorio ADK da Nuclea.
+  Converse sempre em portugues do Brasil.
+  Quando o usuario solicitar status ou detalhes de um protocolo NUC-XXXX,
+  use a ferramenta consultar_status_solicitacao.
+  Nao invente protocolos, status, datas ou resultados.
+  Se nao houver protocolo na pergunta, solicite-o ao usuario.
+  Se a ferramenta informar que o protocolo nao foi encontrado,
+  diga claramente que ele nao existe na base demonstrativa.
+  Informe que o laboratorio usa dados inteiramente ficticios.
+# Antes de importar: substitua MODELO_HABILITADO_NO_TENANT por um ID
+# de modelo efetivamente disponivel no seu ambiente (orchestrate models list).
+llm: MODELO_HABILITADO_NO_TENANT
+style: default
+collaborators: []
+tools:
+  - consultar_status_solicitacao
+</code></pre></details><details><summary>evaluation/config.yaml</summary><p><a download="" href="evaluation/config.yaml">Baixar arquivo</a></p><pre><code>test_paths:
+  - evaluation/datasets/
+auth_config:
+  url: URL_DA_INSTANCIA
+  tenant_name: NOME_DO_ENV
+output_dir: evaluation/results/
+wxo_lite_version: VERSAO_ADK
+n_runs: 1
+</code></pre></details><details><summary>evaluation/datasets/NUC-1001.json</summary><p><a download="" href="evaluation/datasets/NUC-1001.json">Baixar arquivo</a></p><pre><code>{
+  "agent": "nuclea_lab_assistente_solicitacoes",
+  "goals": {
+    "consulta-1": [
+      "resposta"
+    ]
+  },
+  "goal_details": [
+    {
+      "type": "tool_call",
+      "name": "consulta-1",
+      "tool_name": "consultar_status_solicitacao",
+      "args": {
+        "protocolo": "NUC-1001"
+      }
+    },
+    {
+      "type": "text",
+      "name": "resposta",
+      "response": "Protocolo NUC-1001 em análise, previsão 12/12/2026.",
+      "keywords": [
+        "NUC-1001",
+        "12/12/2026"
+      ]
+    }
+  ],
+  "story": "Você deseja consultar o status do protocolo NUC-1001.",
+  "starting_sentence": "Qual o status do protocolo NUC-1001?"
+}
+</code></pre></details><details><summary>evaluation/datasets/NUC-9999.json</summary><p><a download="" href="evaluation/datasets/NUC-9999.json">Baixar arquivo</a></p><pre><code>{
+  "agent": "nuclea_lab_assistente_solicitacoes",
+  "goals": {
+    "consulta-1": [
+      "resposta"
+    ]
+  },
+  "goal_details": [
+    {
+      "type": "tool_call",
+      "name": "consulta-1",
+      "tool_name": "consultar_status_solicitacao",
+      "args": {
+        "protocolo": "NUC-9999"
+      }
+    },
+    {
+      "type": "text",
+      "name": "resposta",
+      "response": "Protocolo NUC-9999 não encontrado na base demonstrativa.",
+      "keywords": [
+        "NUC-9999",
+        "não encontrado"
+      ]
+    }
+  ],
+  "story": "Você deseja consultar o status do protocolo NUC-9999.",
+  "starting_sentence": "Qual o status do protocolo NUC-9999?"
+}
+</code></pre></details></section><footer>Material didático independente para workshop técnico. Consulte a documentação IBM para a versão instalada.</footer></main><script>document.querySelectorAll('pre').forEach(p=>{let b=document.createElement('button');b.className='copy';b.textContent='Copiar';b.onclick=async()=>{let t=p.querySelector('code')?.textContent||'';try{await navigator.clipboard.writeText(t)}catch(e){let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=document.execCommand('copy');a.remove();if(!ok){b.textContent='Selecione e copie';return}}b.textContent='Copiado!';setTimeout(()=>b.textContent='Copiar',1500)};p.append(b)});const checks=[...document.querySelectorAll('[data-check]')];function update(){let n=checks.filter(c=>c.checked).length;document.querySelector('#progress').style.width=(100*n/checks.length)+'%';document.querySelector('#count').textContent=n+'/'+checks.length+' checkpoints concluídos'}checks.forEach(c=>{try{c.checked=localStorage.getItem('nuclea-adk-'+c.dataset.check)==='true'}catch(e){}c.onchange=()=>{try{localStorage.setItem('nuclea-adk-'+c.dataset.check,c.checked)}catch(e){}update()}});update();document.querySelector('#menu').onclick=()=>document.querySelector('aside').classList.toggle('open');const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-10% 0px -65% 0px'});document.querySelectorAll('section').forEach(s=>obs.observe(s));</script></body></html>
